@@ -43,7 +43,7 @@ Primitives may be referenced directly in only two places: `tokens/semantic.json`
 
 | Group | Tokens |
 |-------|--------|
-| Surface | `color-surface-default`, `-subtle`, `-muted`, `-inverse` |
+| Surface | `color-surface-default`, `-subtle`, `-muted`, `-pressed`, `-inverse` |
 | Text | `color-text-primary`, `-secondary`, `-muted`, `-disabled`, `-inverse`, `-error` |
 | Border | `color-border-default`, `-strong`, `-control`, `-focus`, `-error` |
 | Action | `color-action-primary-background`, `-background-hover`, `-background-active`, `-text`; `color-action-disabled-background`, `-text` |
@@ -93,7 +93,7 @@ Every interactive component must define all seven states below. If a state does 
 
 Component-specific state definitions:
 
-- **Button hover**: primary uses `color-action-primary-background-hover`; secondary and ghost use `color-surface-muted`. **Active**: primary uses `-background-active`; secondary and ghost use `color-surface-muted` with `color-border-strong` on secondary. Never change hover by opacity.
+- **Button hover**: primary uses `color-action-primary-background-hover`; secondary and ghost use `color-surface-muted`. **Active**: primary uses `-background-active`; secondary and ghost use `color-surface-pressed`. The secondary border stays `color-border-control` in every state. Never change hover by opacity.
 - **Button disabled**: `color-action-disabled-background` and `-text`, native `disabled` attribute, no hover, no pointer events.
 - **Button loading**: `aria-busy="true"` and `aria-disabled="true"`, clicks ignored, stays focusable, label unchanged, spinner shown (S6, S7).
 - **Search input hover**: background `color-surface-subtle`. **Error**: border `color-border-error`, message in `color-text-error`, `aria-invalid="true"`.
@@ -160,6 +160,8 @@ Computed with the WCAG relative luminance formula. Pairs below 4.5:1 for text ar
 | `text-primary` on `surface-subtle` | 17.06 | OK |
 | `text-primary` on `surface-muted` | 16.30 | OK |
 | `text-secondary` on `surface-default` / `-subtle` / `-muted` | 7.58 / 7.24 / 6.92 | OK |
+| `text-primary` on `surface-pressed` | 14.48 | OK |
+| `text-secondary` on `surface-pressed` | 6.15 | OK |
 | `text-muted` on `surface-default` | 4.76 | OK |
 | `text-muted` on `surface-subtle` | 4.55 | OK |
 | `text-muted` on `surface-muted` | **4.34** | **Forbidden for text** |
@@ -186,7 +188,7 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 - **File:** `src/components/Button/Button.tsx` · **Status:** planned
 - **Props:** `variant: 'primary' | 'secondary' | 'ghost'` (default `primary`); `size: 'sm' | 'md' | 'lg'` (default `md`); `disabled?: boolean`; `loading?: boolean`; `children: ReactNode`; native button attributes; `type` defaults to `'button'`.
-- **Tokens:** `color-action-primary-*`, `color-action-disabled-*`, `color-surface-default`, `color-surface-muted`, `color-text-primary`, `color-border-control`, `color-border-strong`, `color-border-focus`, `border-width-default`, `focus-ring-*`, `control-height-*`, `space-inset-*`, `radius-control`, `text-family-base`, `text-label-*`, `motion-duration-interactive`, `motion-duration-spinner`.
+- **Tokens:** `color-action-primary-*`, `color-action-disabled-*`, `color-surface-default`, `color-surface-muted`, `color-surface-pressed`, `color-text-primary`, `color-border-control`, `color-border-focus`, `border-width-default`, `focus-ring-*`, `control-height-*`, `space-inset-*`, `radius-control`, `text-family-base`, `text-label-*`, `motion-duration-interactive`, `motion-duration-spinner`.
 - **Stories:** `Button / Primary`, `Secondary`, `Ghost`, `Hover`, `Focus-visible`, `Active`, `Disabled`, `Loading`, `Sizes`.
 
 ### Status badge
@@ -207,7 +209,7 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 - **File:** `src/components/Table/Table.tsx` · **Status:** planned
 - **Props:** `columns: Column[]` where `Column = { key: string; header: string; align?: 'left' | 'right'; sortable?: boolean; maxWidth?: string; render?: (row) => ReactNode }`; `rows: Row[]`; `loading?: boolean`; `skeletonRows?: number` (default 5); `sort?: { key: string; direction: 'asc' | 'desc' }`; `onSortChange?: (sort) => void`; `rowAction?: { label: string; onAction: (row) => void }`; `emptyState?: ReactNode`.
-- **Tokens:** `color-surface-default`, `color-surface-subtle`, `color-surface-muted`, `color-border-default`, `color-text-primary`, `color-text-secondary`, `color-text-muted`, `color-border-focus`, `focus-ring-*`, `border-width-default`, `space-inset-*`, `control-height-sm`, `text-family-base`, `text-body-*`, `text-label-*`, `motion-duration-interactive`.
+- **Tokens:** `color-surface-default`, `color-surface-subtle`, `color-surface-muted`, `color-surface-pressed`, `color-border-default`, `color-text-primary`, `color-text-secondary`, `color-text-muted`, `color-border-focus`, `focus-ring-*`, `border-width-default`, `space-inset-*`, `control-height-sm`, `text-family-base`, `text-body-*`, `text-label-*`, `motion-duration-interactive`.
 - **Stories:** `Table / Default`, `Loading`, `Empty — no data`, `Empty — no results`, `Long values`, `Empty values`, `Sorted ascending`, `Sorted descending`.
 
 ### Empty state

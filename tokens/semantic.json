@@ -5,6 +5,7 @@
       "default": { "$value": "{color.neutral.0}" },
       "subtle": { "$value": "{color.neutral.50}" },
       "muted": { "$value": "{color.neutral.100}" },
+      "pressed": { "$value": "{color.neutral.200}" },
       "inverse": { "$value": "{color.neutral.900}" }
     },
     "text": {
