@@ -13,6 +13,7 @@ Beacon is a small design system for an operations console (a list of background 
 - T1 Components use semantic tokens only. Never a primitive token.
 - T2 No raw values: no hex colors, no `px`, `rem` or `ms` literals.
 - T3 Missing token: stop, add it to `tokens/`, run `npm run tokens`, then use it.
+- Token names in CSS are kebab-case: `text.body.lineHeight` is `var(--text-body-line-height)`. Check `src/tokens/tokens.css` for the exact name.
 - S1 Seven states: default, hover, focus-visible, active, disabled, loading, error. Not applicable states are written as `N/A` with a reason.
 - S4 Focus ring on `:focus-visible` using the focus tokens. Never remove it.
 - C1 No outer margins on components.
@@ -34,8 +35,13 @@ tokens/          source tokens (primitives.json, semantic.json)
 src/tokens/      generated CSS variables
 src/components/  one folder per component: .tsx, .module.css, .stories.tsx, index.ts
 src/pages/       static pages composed from components
+src/foundations/ Foundations stories (Colors, Spacing, Typography) generated from the token JSON
 docs/            guidelines
 ```
+
+## Stories
+
+Stories use Storybook CSF Next, as in the existing files: `import preview from '../../.storybook/preview'`, `const meta = preview.meta({ title, component })`, and `export const Name = meta.story({ ... })`. Titles follow the menu: `Components/Button`, `Components/Status badge`, `Components/Search input`, `Components/Table`, `Components/Empty state`, `Pages/Operations console`, `Foundations/Colors`, `Foundations/Spacing`, `Foundations/Typography`.
 
 ## Finishing a task
 

@@ -53,8 +53,10 @@ Primitives may be referenced directly in only two places: `tokens/semantic.json`
 | Shape | `radius-control`, `radius-surface`, `radius-badge` |
 | Border width | `border-width-default` |
 | Focus | `focus-ring-width`, `focus-ring-offset` |
-| Type | `text-family-base`, `text-family-mono`; `text-body-{size,weight,lineHeight}`, `text-label-{size,weight}`, `text-caption-size`, `text-heading-{size,weight,lineHeight}` |
+| Type | `text-family-base`, `text-family-mono`; `text-body-{size,weight,line-height}`, `text-label-{size,weight}`, `text-caption-size`, `text-heading-{size,weight,line-height}` |
 | Motion | `motion-duration-interactive`, `motion-duration-spinner` |
+
+CSS custom property names are the token path joined with `-`, with camelCase turned into kebab-case. The token `text.body.lineHeight` becomes `var(--text-body-line-height)`, never `--text-body-lineHeight`. When unsure, search `src/tokens/tokens.css` for the exact name before using it.
 
 Which border token to use:
 
