@@ -1,0 +1,106 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "default": { "$value": "{color.neutral.0}" },
+      "subtle": { "$value": "{color.neutral.50}" },
+      "muted": { "$value": "{color.neutral.100}" },
+      "inverse": { "$value": "{color.neutral.900}" }
+    },
+    "text": {
+      "primary": { "$value": "{color.neutral.900}" },
+      "secondary": { "$value": "{color.neutral.600}" },
+      "muted": { "$value": "{color.neutral.500}" },
+      "disabled": { "$value": "{color.neutral.400}" },
+      "inverse": { "$value": "{color.neutral.0}" },
+      "error": { "$value": "{color.red.700}" }
+    },
+    "border": {
+      "default": { "$value": "{color.neutral.200}" },
+      "strong": { "$value": "{color.neutral.300}" },
+      "focus": { "$value": "{color.blue.600}" },
+      "error": { "$value": "{color.red.600}" }
+    },
+    "action": {
+      "primary": {
+        "background": { "$value": "{color.blue.600}" },
+        "background-hover": { "$value": "{color.blue.700}" },
+        "background-active": { "$value": "{color.blue.800}" },
+        "text": { "$value": "{color.neutral.0}" }
+      },
+      "disabled": {
+        "background": { "$value": "{color.neutral.100}" },
+        "text": { "$value": "{color.neutral.400}" }
+      }
+    },
+    "status": {
+      "running": {
+        "text": { "$value": "{color.blue.800}" },
+        "background": { "$value": "{color.blue.50}" }
+      },
+      "queued": {
+        "text": { "$value": "{color.amber.800}" },
+        "background": { "$value": "{color.amber.50}" }
+      },
+      "failed": {
+        "text": { "$value": "{color.red.800}" },
+        "background": { "$value": "{color.red.50}" }
+      },
+      "stopped": {
+        "text": { "$value": "{color.neutral.700}" },
+        "background": { "$value": "{color.neutral.100}" }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "xs": { "$value": "{space.1}" },
+      "sm": { "$value": "{space.2}" },
+      "md": { "$value": "{space.3}" },
+      "lg": { "$value": "{space.4}" }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "height": {
+      "sm": { "$value": "{space.8}" },
+      "md": { "$value": "{space.10}" },
+      "lg": { "$value": "{space.12}" }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": "{radius.md}" },
+    "surface": { "$value": "{radius.lg}" },
+    "badge": { "$value": "{radius.full}" }
+  },
+  "text": {
+    "family": {
+      "base": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+      "mono": { "$type": "fontFamily", "$value": "{font.family.mono}" }
+    },
+    "body": {
+      "size": { "$type": "dimension", "$value": "{font.size.sm}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+      "lineHeight": { "$type": "number", "$value": "{font.lineHeight.normal}" }
+    },
+    "label": {
+      "size": { "$type": "dimension", "$value": "{font.size.sm}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.medium}" }
+    },
+    "caption": {
+      "size": { "$type": "dimension", "$value": "{font.size.xs}" }
+    },
+    "heading": {
+      "size": { "$type": "dimension", "$value": "{font.size.xl}" },
+      "weight": { "$type": "fontWeight", "$value": "{font.weight.semibold}" },
+      "lineHeight": { "$type": "number", "$value": "{font.lineHeight.tight}" }
+    }
+  },
+  "motion": {
+    "duration": {
+      "interactive": { "$type": "duration", "$value": "{duration.fast}" }
+    }
+  }
+}
