@@ -1,4 +1,11 @@
 {
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "thin": { "$value": "1px" },
+      "thick": { "$value": "2px" }
+    }
+  },
   "color": {
     "$type": "color",
     "neutral": {
@@ -94,6 +101,7 @@
     "$type": "duration",
     "fast": { "$value": "100ms" },
     "normal": { "$value": "200ms" },
-    "slow": { "$value": "300ms" }
+    "slow": { "$value": "300ms" },
+    "spin": { "$value": "800ms" }
   }
 }

@@ -18,6 +18,7 @@
     "border": {
       "default": { "$value": "{color.neutral.200}" },
       "strong": { "$value": "{color.neutral.300}" },
+      "control": { "$value": "{color.neutral.500}" },
       "focus": { "$value": "{color.blue.600}" },
       "error": { "$value": "{color.red.600}" }
     },
@@ -50,6 +51,19 @@
         "text": { "$value": "{color.neutral.700}" },
         "background": { "$value": "{color.neutral.100}" }
       }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "default": { "$value": "{border.width.thin}" }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "ring": {
+      "width": { "$value": "{border.width.thick}" },
+      "offset": { "$value": "{border.width.thick}" }
     }
   },
   "space": {
@@ -100,7 +114,8 @@
   },
   "motion": {
     "duration": {
-      "interactive": { "$type": "duration", "$value": "{duration.fast}" }
+      "interactive": { "$type": "duration", "$value": "{duration.fast}" },
+      "spinner": { "$type": "duration", "$value": "{duration.spin}" }
     }
   }
 }

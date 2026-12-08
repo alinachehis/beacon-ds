@@ -3,6 +3,8 @@
  */
 
 :root {
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
   --color-neutral-0: #ffffff;
   --color-neutral-50: #f8fafc;
   --color-neutral-100: #f1f5f9;
@@ -65,6 +67,8 @@
   --duration-fast: 0.1s;
   --duration-normal: 0.2s;
   --duration-slow: 0.3s;
+  --duration-spin: 0.8s;
+  --border-width-default: var(--border-width-thin);
   --color-surface-default: var(--color-neutral-0);
   --color-surface-subtle: var(--color-neutral-50);
   --color-surface-muted: var(--color-neutral-100);
@@ -77,6 +81,7 @@
   --color-text-error: var(--color-red-700);
   --color-border-default: var(--color-neutral-200);
   --color-border-strong: var(--color-neutral-300);
+  --color-border-control: var(--color-neutral-500);
   --color-border-focus: var(--color-blue-600);
   --color-border-error: var(--color-red-600);
   --color-action-primary-background: var(--color-blue-600);
@@ -100,6 +105,8 @@
   --radius-control: var(--radius-md);
   --radius-surface: var(--radius-lg);
   --radius-badge: var(--radius-full);
+  --focus-ring-width: var(--border-width-thick);
+  --focus-ring-offset: var(--border-width-thick);
   --control-height-sm: var(--space-8);
   --control-height-md: var(--space-10);
   --control-height-lg: var(--space-12);
@@ -115,4 +122,5 @@
   --text-heading-weight: var(--font-weight-semibold);
   --text-heading-line-height: var(--font-line-height-tight);
   --motion-duration-interactive: var(--duration-fast);
+  --motion-duration-spinner: var(--duration-spin);
 }
