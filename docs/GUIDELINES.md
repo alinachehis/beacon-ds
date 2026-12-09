@@ -195,7 +195,7 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 ### Status badge
 
-- **File:** `src/components/StatusBadge/StatusBadge.tsx` · **Status:** planned
+- **File:** `src/components/StatusBadge/StatusBadge.tsx` · **Status:** built
 - **Props:** `status: 'running' | 'queued' | 'failed' | 'stopped'`. No other props.
 - **Tokens:** `color-status-{status}-text`, `color-status-{status}-background`, `radius-badge`, `space-inset-xs`, `space-inset-sm`, `text-family-base`, `text-caption-size`, `text-label-weight`.
 - **Stories:** `Status badge / Running`, `Queued`, `Failed`, `Stopped`, `All statuses`.
