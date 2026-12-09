@@ -49,7 +49,7 @@ Primitives may be referenced directly in only two places: `tokens/semantic.json`
 | Action | `color-action-primary-background`, `-background-hover`, `-background-active`, `-text`; `color-action-disabled-background`, `-text` |
 | Status | `color-status-{running,queued,failed,stopped}-text`, `-background` |
 | Space | `space-inset-xs`, `-sm`, `-md`, `-lg` |
-| Control | `control-height-sm`, `-md`, `-lg` |
+| Control | `control-height-sm`, `-md` (`-lg` exists in the token files but no component uses it) |
 | Shape | `radius-control`, `radius-surface`, `radius-badge` |
 | Border width | `border-width-default` |
 | Focus | `focus-ring-width`, `focus-ring-offset` |
@@ -76,7 +76,7 @@ Every interactive component must define all seven states below. If a state does 
 | S3 | Use `:focus-visible`, never `:focus`, for the focus ring. Exception: text inputs, where the ring shows on any focus. |
 | S4 | The focus ring is `outline: var(--focus-ring-width) solid var(--color-border-focus)` with `outline-offset: var(--focus-ring-offset)`. Never `outline: none` without an equivalent replacement. |
 | S5 | A state is told apart by more than color alone where the state carries meaning (error needs text, loading needs a spinner, disabled needs the native or ARIA attribute). |
-| S6 | Loading must not change the component's size. The label stays in place; the spinner sits beside or over it without shifting layout. |
+| S6 | Loading must not change the component's size. The label stays in the layout but is visually hidden (`opacity: 0`, still read by screen readers), and the spinner is centered over the button. Width and height equal the default state. |
 | S7 | The spinner is the only element that animates continuously. There are no transitions between states beyond the single `motion-duration-interactive` on color changes. With `prefers-reduced-motion: reduce`, the spinner stops rotating and remains visible. |
 
 ### Coverage matrix
@@ -97,7 +97,7 @@ Component-specific state definitions:
 
 - **Button hover**: primary uses `color-action-primary-background-hover`; secondary and ghost use `color-surface-muted`. **Active**: primary uses `-background-active`; secondary and ghost use `color-surface-pressed`. The secondary border stays `color-border-control` in every state. Never change hover by opacity.
 - **Button disabled**: `color-action-disabled-background` and `-text`, native `disabled` attribute, no hover, no pointer events.
-- **Button loading**: `aria-busy="true"` and `aria-disabled="true"`, clicks ignored, stays focusable, label unchanged, spinner shown (S6, S7).
+- **Button loading**: `aria-busy="true"` and `aria-disabled="true"`, clicks ignored, stays focusable, label kept in the layout but visually hidden, spinner centered over the button (S6, S7).
 - **Search input hover**: background `color-surface-subtle`. **Error**: border `color-border-error`, message in `color-text-error`, `aria-invalid="true"`.
 - **Table loading**: skeleton rows with `color-surface-muted` blocks. The skeleton is static, with no shimmer.
 
@@ -189,7 +189,7 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 ### Button
 
 - **File:** `src/components/Button/Button.tsx` · **Status:** planned
-- **Props:** `variant: 'primary' | 'secondary' | 'ghost'` (default `primary`); `size: 'sm' | 'md' | 'lg'` (default `md`); `disabled?: boolean`; `loading?: boolean`; `children: ReactNode`; native button attributes; `type` defaults to `'button'`.
+- **Props:** `variant: 'primary' | 'secondary' | 'ghost'` (default `primary`); `size: 'sm' | 'md'` (default `md`); `disabled?: boolean`; `loading?: boolean`; `children: ReactNode`; native button attributes; `type` defaults to `'button'`.
 - **Tokens:** `color-action-primary-*`, `color-action-disabled-*`, `color-surface-default`, `color-surface-muted`, `color-surface-pressed`, `color-text-primary`, `color-border-control`, `color-border-focus`, `border-width-default`, `focus-ring-*`, `control-height-*`, `space-inset-*`, `radius-control`, `text-family-base`, `text-label-*`, `motion-duration-interactive`, `motion-duration-spinner`.
 - **Stories:** `Button / Primary`, `Secondary`, `Ghost`, `Hover`, `Focus-visible`, `Active`, `Disabled`, `Loading`, `Sizes`.
 
@@ -290,7 +290,7 @@ These are the mistakes that happen most often.
 | Truncate without a `title` | Ellipsis plus the full text in `title` (K1) |
 | Use `text-muted` on `surface-muted` | Use `text-secondary` there (section 5) |
 | Draw a control edge with `border-default` | Use `border-control` (section 1) |
-| Let the loading Button change width | Keep label, add spinner without layout shift (S6) |
+| Let the loading Button change width | Hide the label with opacity 0 and center the spinner over it, so size stays the same (S6) |
 | Add a new variant "just in case" | Build only what this spec lists (section 9) |
 | Add a state transition animation | Change color on a single `motion-duration-interactive` |
 | Write a story for the happy path only | One story per state (S2) |
