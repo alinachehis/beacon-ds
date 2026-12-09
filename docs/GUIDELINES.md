@@ -71,7 +71,7 @@ Every interactive component must define all seven states below. If a state does 
 
 | ID | Rule |
 |----|------|
-| S1 | Required states: default, hover, focus-visible, active, disabled, loading, error. A missing state means the component is not ready. |
+| S1 | Possible states: default, hover, focus-visible, active, disabled, loading, error. Each component must have every state marked `Y` for it in the coverage matrix below. A state marked `N/A` needs no design or story. A missing `Y` state means the component is not ready. |
 | S2 | Every state that applies has its **own story**, named exactly as in section 6. States are shown, never only reachable by interaction. |
 | S3 | Use `:focus-visible`, never `:focus`, for the focus ring. Exception: text inputs, where the ring shows on any focus. |
 | S4 | The focus ring is `outline: var(--focus-ring-width) solid var(--color-border-focus)` with `outline-offset: var(--focus-ring-offset)`. Never `outline: none` without an equivalent replacement. |
