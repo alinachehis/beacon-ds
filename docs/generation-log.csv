@@ -1,1 +1,3 @@
 date,component,what_agent_did_wrong,times,minutes_to_fix,rule_id,category
+2026-12-09,Button,"Left the disabled secondary button without a border. The Button token list had no color-border-default, so the agent dropped the border Figma shows instead of using the existing token. Agent flagged it itself.",1,2,none,design-mismatch
+2026-12-09,Button,"Drew its own circular-arc spinner. Figma uses the loading-02 spoke icon. Guidelines do not define the spinner shape. Accepted as is.",1,0,none,design-mismatch

@@ -1,0 +1,145 @@
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-control);
+  font-family: var(--text-family-base);
+  font-size: var(--text-label-size);
+  font-weight: var(--text-label-weight);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-interactive),
+    border-color var(--motion-duration-interactive),
+    color var(--motion-duration-interactive);
+}
+
+.sm {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-inset-md);
+}
+
+.md {
+  height: var(--control-height-md);
+  padding: 0 var(--space-inset-lg);
+}
+
+/* Primary */
+
+.primary {
+  background: var(--color-action-primary-background);
+  color: var(--color-action-primary-text);
+}
+
+.primary:hover,
+.primary.stateHover {
+  background: var(--color-action-primary-background-hover);
+}
+
+.primary:active,
+.primary.stateActive {
+  background: var(--color-action-primary-background-active);
+}
+
+/* Secondary */
+
+.secondary {
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-control);
+}
+
+.secondary:hover,
+.secondary.stateHover {
+  background: var(--color-surface-muted);
+}
+
+.secondary:active,
+.secondary.stateActive {
+  background: var(--color-surface-pressed);
+}
+
+/* Ghost */
+
+.ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.ghost:hover,
+.ghost.stateHover {
+  background: var(--color-surface-muted);
+}
+
+.ghost:active,
+.ghost.stateActive {
+  background: var(--color-surface-pressed);
+}
+
+/* Focus */
+
+.button:focus-visible,
+.button.stateFocusVisible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Disabled */
+
+.button:disabled {
+  cursor: default;
+  pointer-events: none;
+  background: var(--color-action-disabled-background);
+  border-color: transparent;
+  color: var(--color-action-disabled-text);
+}
+
+.secondary:disabled {
+  border-color: var(--color-border-default);
+}
+
+/* Loading */
+
+.loading {
+  cursor: default;
+  pointer-events: none;
+}
+
+.label {
+  opacity: 1;
+}
+
+.loading .label {
+  opacity: 0;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.4em;
+  height: 1.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinnerIcon {
+  width: 100%;
+  height: 100%;
+  animation: spin var(--motion-duration-spinner) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinnerIcon {
+    animation: none;
+  }
+}

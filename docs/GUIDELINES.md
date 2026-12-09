@@ -188,9 +188,9 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 ### Button
 
-- **File:** `src/components/Button/Button.tsx` · **Status:** planned
+- **File:** `src/components/Button/Button.tsx` · **Status:** built
 - **Props:** `variant: 'primary' | 'secondary' | 'ghost'` (default `primary`); `size: 'sm' | 'md'` (default `md`); `disabled?: boolean`; `loading?: boolean`; `children: ReactNode`; native button attributes; `type` defaults to `'button'`.
-- **Tokens:** `color-action-primary-*`, `color-action-disabled-*`, `color-surface-default`, `color-surface-muted`, `color-surface-pressed`, `color-text-primary`, `color-border-control`, `color-border-focus`, `border-width-default`, `focus-ring-*`, `control-height-*`, `space-inset-*`, `radius-control`, `text-family-base`, `text-label-*`, `motion-duration-interactive`, `motion-duration-spinner`.
+- **Tokens:** `color-action-primary-*`, `color-action-disabled-*`, `color-surface-default`, `color-surface-muted`, `color-surface-pressed`, `color-text-primary`, `color-border-control`, `color-border-default` (disabled secondary border), `color-border-focus`, `border-width-default`, `focus-ring-*`, `control-height-*`, `space-inset-*`, `radius-control`, `text-family-base`, `text-label-*`, `motion-duration-interactive`, `motion-duration-spinner`.
 - **Stories:** `Button / Primary`, `Secondary`, `Ghost`, `Hover`, `Focus-visible`, `Active`, `Disabled`, `Loading`, `Sizes`.
 
 ### Status badge
