@@ -1,3 +1,6 @@
 date,component,what_agent_did_wrong,times,minutes_to_fix,rule_id,category
 2026-12-09,Button,"Left the disabled secondary button without a border. The Button token list had no color-border-default, so the agent dropped the border Figma shows instead of using the existing token. Agent flagged it itself.",1,2,none,design-mismatch
 2026-12-09,Button,"Drew its own circular-arc spinner. Figma uses the loading-02 spoke icon. Guidelines do not define the spinner shape. Accepted as is.",1,0,none,design-mismatch
+2026-12-13,SearchInput,"Figma MCP quota ran out mid-run so get_design_context and get_screenshot failed; agent built from node metadata and guidelines only and drew both icons as inline SVG instead of Figma assets (it reported this itself)",1,0,none,tooling
+2026-12-13,SearchInput,"Added a className prop outside the closed prop list so the Hover story can force the state; agent flagged it itself and Button already does the same, so the guideline list was incomplete",1,1,none,guideline-gap
+2026-12-13,SearchInput,"Story placeholder text was invented (Search by name or ID) while Figma says Search tasks; Figma text was unreadable because of the MCP quota. Changed in the story args.",1,1,none,design-mismatch

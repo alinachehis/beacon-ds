@@ -1,0 +1,147 @@
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inset-xs);
+  font-family: var(--text-family-base);
+}
+
+.field {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-inset-sm);
+  height: var(--control-height-md);
+  padding: 0 var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-default);
+  transition:
+    background-color var(--motion-duration-interactive),
+    border-color var(--motion-duration-interactive);
+}
+
+.field.withClear {
+  padding-right: var(--space-inset-xs);
+}
+
+.field:hover:not(.disabled) {
+  background: var(--color-surface-subtle);
+}
+
+/* Force-state hook for the Hover story (S2) — real `:hover` cannot be
+   triggered without mouse interaction, so this mirrors the declaration
+   above for display at rest, the same way Button's `.stateHover` does. */
+.root.stateHover .field:not(.disabled) {
+  background: var(--color-surface-subtle);
+}
+
+/* S3 exception: the ring shows on any focus of the input, not only
+   `:focus-visible`, and wraps the whole field (set via onFocus/onBlur in
+   SearchInput.tsx so the clear button's own focus does not trigger it). */
+.field.focused {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.field.error {
+  border-color: var(--color-border-error);
+}
+
+.field.disabled {
+  background: var(--color-action-disabled-background);
+  border-color: var(--color-border-default);
+}
+
+/* Visually hidden but still in the accessibility tree (A8) — zero-size
+   instead of the usual 1px-offscreen technique, to avoid a raw px literal (T2). */
+.label {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  color: var(--color-text-muted);
+}
+
+.field.disabled .searchIcon {
+  color: var(--color-text-disabled);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text-primary);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:disabled {
+  color: var(--color-text-disabled);
+}
+
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration {
+  display: none;
+}
+
+.clear {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-interactive);
+}
+
+.clear:hover {
+  background: var(--color-surface-muted);
+}
+
+.clear:active {
+  background: var(--color-surface-pressed);
+}
+
+.clear:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.clearIcon {
+  width: 1em;
+  height: 1em;
+}
+
+.message {
+  margin: 0;
+  font-family: var(--text-family-base);
+  font-size: var(--text-caption-size);
+  color: var(--color-text-error);
+}

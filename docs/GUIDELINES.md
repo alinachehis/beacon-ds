@@ -49,7 +49,7 @@ Primitives may be referenced directly in only two places: `tokens/semantic.json`
 | Action | `color-action-primary-background`, `-background-hover`, `-background-active`, `-text`; `color-action-disabled-background`, `-text` |
 | Status | `color-status-{running,queued,failed,stopped}-text`, `-background` |
 | Space | `space-inset-xs`, `-sm`, `-md`, `-lg` |
-| Control | `control-height-sm`, `-md` (`-lg` exists in the token files but no component uses it) |
+| Control | `control-height-sm`, `-md`, `-lg` (`-lg` is used only for Table row height) |
 | Shape | `radius-control`, `radius-surface`, `radius-badge` |
 | Border width | `border-width-default` |
 | Focus | `focus-ring-width`, `focus-ring-offset` |
@@ -86,9 +86,9 @@ Every interactive component must define all seven states below. If a state does 
 | State | Button | Status badge | Search input | Table | Empty state |
 |-------|:------:|:------------:|:------------:|:-----:|:-----------:|
 | default | Y | Y (4 statuses) | Y | Y | Y (2 variants) |
-| hover | Y | N/A, not interactive | Y | Y (row, sortable header) | N/A, not interactive |
-| focus-visible | Y | N/A, not interactive | Y (focus) | Y (sortable header, row action) | N/A, not interactive |
-| active | Y | N/A, not interactive | N/A, text field has no pressed state | Y (sortable header) | N/A, not interactive |
+| hover | Y | N/A, not interactive | Y | Y (row) | N/A, not interactive |
+| focus-visible | Y | N/A, not interactive | Y (focus) | Y (row action, it is a Button) | N/A, not interactive |
+| active | Y | N/A, not interactive | N/A, text field has no pressed state | N/A, rows have no pressed state (the row action is a Button) | N/A, not interactive |
 | disabled | Y | N/A, not interactive | Y | N/A, table is not disableable | N/A, not interactive |
 | loading | Y | N/A, shows a fixed status | N/A, no async behavior | Y (skeleton) | N/A, not shown while loading |
 | error | N/A, the caller reports a failed action | N/A, `failed` is a status, not an error state | Y | N/A, no data fetching in scope | N/A, not an error screen |
@@ -99,7 +99,11 @@ Component-specific state definitions:
 - **Button disabled**: `color-action-disabled-background` and `-text`, native `disabled` attribute, no hover, no pointer events.
 - **Button loading**: `aria-busy="true"` and `aria-disabled="true"`, clicks ignored, stays focusable, label kept in the layout but visually hidden, spinner centered over the button (S6, S7).
 - **Search input hover**: background `color-surface-subtle`. **Error**: border `color-border-error`, message in `color-text-error`, `aria-invalid="true"`.
-- **Table loading**: skeleton rows with `color-surface-muted` blocks. The skeleton is static, with no shimmer.
+- **Search input clear button**: shown only when `value` is not empty and the field is not disabled. A ghost-style icon button, 32 px square (`control-height-sm`), icon `color-text-muted`, hover `color-surface-muted`, active `color-surface-pressed`. Field right padding is `space-inset-xs` when the clear button is shown, otherwise `space-inset-md`. Disabled is shown only with an empty value.
+- **Table anatomy**: outer border `color-border-default` with `radius-surface`, content clipped. Header row height `control-height-md`, background `color-surface-subtle`, text `text-label-*` in `color-text-secondary`. Body row height `control-height-lg`, background `color-surface-default`, text `text-body-*` in `color-text-primary`, a bottom divider `color-border-default` on every row except the last. Horizontal cell padding `space-inset-md`, gap between cells `space-inset-md`. Column widths come from the column definition (C7); `Task` fills the remaining width.
+- **Table row hover**: row background `color-surface-subtle`. Rows are not clickable, so no pointer cursor.
+- **Table loading**: skeleton rows with `color-surface-muted` blocks of height `space-inset-lg` and `radius-control`. The skeleton is static, with no shimmer.
+- **Table empty value**: `—` in `color-text-muted` (K4).
 
 ---
 
@@ -144,9 +148,9 @@ Target: WCAG 2.2 AA.
 | A1 | **Status is never conveyed by color alone.** The badge always contains the status word (K6). |
 | A2 | **Contrast.** Text: 4.5:1 minimum. Interactive control boundaries and focus indicators: 3:1 minimum. Disabled controls are exempt, but must remain legible. |
 | A3 | Use native elements first: `<button>`, `<input>`, `<table>`. Add ARIA only where no native element expresses the meaning. |
-| A4 | **Focus order** follows visual order: Search input, then sortable column headers left to right, then row actions top to bottom, then pagination. No positive `tabindex` anywhere. |
+| A4 | **Focus order** follows visual order: Search input, then row actions top to bottom, then pagination. No positive `tabindex` anywhere. |
 | A5 | Every focusable element shows the focus ring (S4). Focus is never removed or hidden. |
-| A6 | **Table roles.** Use `<table>`, `<thead>`, `<th scope="col">`. Sortable headers contain a `<button>` and set `aria-sort="ascending" | "descending" | "none"` on the `<th>`. |
+| A6 | **Table roles.** Use `<table>`, `<thead>`, `<th scope="col">`. |
 | A7 | Table in loading state sets `aria-busy="true"` on the table. Skeleton cells are `aria-hidden`. |
 | A8 | **Search input** has a visible or `aria-label` label, sits in a `role="search"` container, and its clear button has `aria-label="Clear search"`. Error text is linked with `aria-describedby`. |
 | A9 | Every icon-only control has an accessible name. Decorative icons are `aria-hidden="true"`. |
@@ -202,17 +206,18 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 ### Search input
 
-- **File:** `src/components/SearchInput/SearchInput.tsx` · **Status:** planned
+- **File:** `src/components/SearchInput/SearchInput.tsx` · **Status:** built
 - **Props:** `value: string`; `onChange: (value: string) => void`; `onClear?: () => void`; `label: string`; `placeholder?: string`; `disabled?: boolean`; `error?: string`.
-- **Tokens:** `color-surface-default`, `color-surface-subtle`, `color-border-control`, `color-border-focus`, `color-border-error`, `color-text-primary`, `color-text-muted`, `color-text-disabled`, `color-text-error`, `color-action-disabled-background`, `border-width-default`, `focus-ring-*`, `control-height-md`, `space-inset-md`, `radius-control`, `text-family-base`, `text-body-*`, `text-caption-size`.
+- **Tokens:** `color-surface-default`, `color-surface-subtle`, `color-border-control`, `color-border-focus`, `color-border-error`, `color-text-primary`, `color-text-muted`, `color-text-disabled`, `color-text-error`, `color-surface-muted`, `color-surface-pressed`, `color-border-default`, `color-action-disabled-background`, `border-width-default`, `focus-ring-*`, `control-height-md`, `control-height-sm`, `space-inset-xs`, `space-inset-sm`, `space-inset-md`, `radius-control`, `text-family-base`, `text-body-*`, `text-caption-size`.
 - **Stories:** `Search input / Default`, `Focus`, `Hover`, `With value and clear`, `Error`, `Disabled`.
 
 ### Table
 
 - **File:** `src/components/Table/Table.tsx` · **Status:** planned
-- **Props:** `columns: Column[]` where `Column = { key: string; header: string; align?: 'left' | 'right'; sortable?: boolean; maxWidth?: string; render?: (row) => ReactNode }`; `rows: Row[]`; `loading?: boolean`; `skeletonRows?: number` (default 5); `sort?: { key: string; direction: 'asc' | 'desc' }`; `onSortChange?: (sort) => void`; `rowAction?: { label: string; onAction: (row) => void }`; `emptyState?: ReactNode`.
-- **Tokens:** `color-surface-default`, `color-surface-subtle`, `color-surface-muted`, `color-surface-pressed`, `color-border-default`, `color-text-primary`, `color-text-secondary`, `color-text-muted`, `color-border-focus`, `focus-ring-*`, `border-width-default`, `space-inset-*`, `control-height-sm`, `text-family-base`, `text-body-*`, `text-label-*`, `motion-duration-interactive`.
-- **Stories:** `Table / Default`, `Loading`, `Empty — no data`, `Empty — no results`, `Long values`, `Empty values`, `Sorted ascending`, `Sorted descending`.
+- **Props:** `columns: Column[]` where `Column = { key: string; header: string; align?: 'left' | 'right'; width?: string; render?: (row) => ReactNode }`; `rows: Row[]`; `loading?: boolean`; `skeletonRows?: number` (default 5); `rowAction?: { label: string; onAction: (row) => void }`; `emptyState?: ReactNode`.
+- **Tokens:** `color-surface-default`, `color-surface-subtle`, `color-surface-muted`, `color-border-default`, `color-text-primary`, `color-text-secondary`, `color-text-muted`, `border-width-default`, `radius-surface`, `radius-control`, `space-inset-md`, `space-inset-lg`, `control-height-md`, `control-height-lg`, `text-family-base`, `text-body-*`, `text-label-*`.
+- **Stories:** `Table / Default`, `Loading`, `Long values`, `Empty values`. The stories that show the Empty state inside a Table are added later, together with the page, because the Empty state component does not exist yet. The `emptyState` prop only renders the node it receives in place of the body.
+- **Row action:** a Button `ghost`, size `sm`, with one label for every row (`View`). Status cells use the Status badge component.
 
 ### Empty state
 
@@ -225,7 +230,7 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 - **File:** `src/pages/OperationsConsole.tsx` · **Status:** planned
 - **Story:** `Pages / Operations console`, static content only.
-- **Reference columns:** `Task` (text, truncated, sortable), `Status` (badge), `Attempts` (number, right-aligned), `Last run` (date or `—`, sortable), `Action` (one row action).
+- **Reference columns:** `Task` (text, truncated), `Status` (badge), `Attempts` (number, right-aligned), `Last run` (date or `—`), `Action` (one row action).
 - **Pagination states shown:** first page, middle page, last page. `Previous` is disabled on the first page, `Next` on the last.
 
 ---
