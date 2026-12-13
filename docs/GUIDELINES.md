@@ -213,10 +213,10 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 ### Table
 
-- **File:** `src/components/Table/Table.tsx` · **Status:** planned
+- **File:** `src/components/Table/Table.tsx` · **Status:** built
 - **Props:** `columns: Column[]` where `Column = { key: string; header: string; align?: 'left' | 'right'; width?: string; render?: (row) => ReactNode }`; `rows: Row[]`; `loading?: boolean`; `skeletonRows?: number` (default 5); `rowAction?: { label: string; onAction: (row) => void }`; `emptyState?: ReactNode`.
 - **Tokens:** `color-surface-default`, `color-surface-subtle`, `color-surface-muted`, `color-border-default`, `color-text-primary`, `color-text-secondary`, `color-text-muted`, `border-width-default`, `radius-surface`, `radius-control`, `space-inset-md`, `space-inset-lg`, `control-height-md`, `control-height-lg`, `text-family-base`, `text-body-*`, `text-label-*`.
-- **Stories:** `Table / Default`, `Loading`, `Long values`, `Empty values`. The stories that show the Empty state inside a Table are added later, together with the page, because the Empty state component does not exist yet. The `emptyState` prop only renders the node it receives in place of the body.
+- **Stories:** `Table / Default`, `Hover`, `Focus-visible`, `Loading`, `Long values`, `Empty values`. `Hover` and `Focus-visible` were added to satisfy the state coverage matrix (S1/S2) — this list previously named only four stories. The stories that show the Empty state inside a Table are added later, together with the page, because the Empty state component does not exist yet. The `emptyState` prop only renders the node it receives in place of the body.
 - **Row action:** a Button `ghost`, size `sm`, with one label for every row (`View`). Status cells use the Status badge component.
 
 ### Empty state
@@ -230,7 +230,7 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 - **File:** `src/pages/OperationsConsole.tsx` · **Status:** planned
 - **Story:** `Pages / Operations console`, static content only.
-- **Reference columns:** `Task` (text, truncated), `Status` (badge), `Attempts` (number, right-aligned), `Last run` (date or `—`), `Action` (one row action).
+- **Reference columns:** `Task` (text, truncated), `Status` (badge), `Attempts` (number, right-aligned with a right-aligned header, K3), `Last run` (date or `—`), `Action` (one row action).
 - **Pagination states shown:** first page, middle page, last page. `Previous` is disabled on the first page, `Next` on the last.
 
 ---
