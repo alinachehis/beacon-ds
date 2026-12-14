@@ -221,15 +221,19 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 ### Empty state
 
-- **File:** `src/components/EmptyState/EmptyState.tsx` · **Status:** planned
+- **File:** `src/components/EmptyState/EmptyState.tsx` · **Status:** built
 - **Props:** `variant: 'no-data' | 'no-results'`; `title: string`; `description?: string`; `action?: ReactNode` (a Button).
-- **Tokens:** `color-surface-default`, `color-border-default`, `color-text-primary`, `color-text-secondary`, `space-inset-lg`, `text-family-base`, `text-body-*`, `text-label-weight`.
+- **Tokens:** `color-surface-default`, `color-border-default`, `color-text-primary`, `color-text-secondary`, `border-width-default`, `radius-surface`, `space-inset-xs`, `space-inset-md`, `space-inset-lg`, `text-family-base`, `text-body-*`, `text-label-*`.
+- **Anatomy:** centered column on `color-surface-default` with a `color-border-default` border and `radius-surface`, padding `space-inset-lg`. Title in `text-label-*` and `color-text-primary`, description in `text-body-*` and `color-text-secondary`, both centered, gap `space-inset-xs`. The action, when present, sits `space-inset-md` below the text.
+- **Copy and action:** `no-data`: title `No tasks yet`, description `Tasks appear here once a job is queued.`, no action. `no-results`: title `No results for “nightly”` (the search term is shown), description `Try a different search term or clear the search.`, action Button `secondary`, size `md`, label `Clear search`.
 - **Stories:** `Empty state / No data`, `No results`.
 
 ### Page (not a component)
 
 - **File:** `src/pages/OperationsConsole.tsx` · **Status:** planned
-- **Story:** `Pages / Operations console`, static content only.
+- **Stories:** `Pages / Operations console / First page`, `Middle page`, `Last page`, `No results`. Static content only (X2): the same five sample rows on every page, only the pagination label and the disabled Buttons change.
+- **Anatomy, top to bottom:** page heading `Operations console` (`text-heading-*`, `color-text-primary`); Search input; Table, or an Empty state `no-results` in its place when the search has no matches (C4); pagination. Vertical gap between these blocks is `space-inset-lg`; the Search input and the Table both take the full width of the page container, the page itself sets no fixed width on components (C7).
+- **Pagination (C8):** one row, label on the left and the two Buttons on the right. Label `Page 6 of 12` in `text-body-*` and `color-text-secondary`. Buttons are `secondary`, size `sm`, labels `Previous` and `Next`, gap `space-inset-sm`. The label reads `Page 1 of 12` on the first page, `Page 6 of 12` on the middle page, `Page 12 of 12` on the last.
 - **Reference columns:** `Task` (text, truncated), `Status` (badge), `Attempts` (number, right-aligned with a right-aligned header, K3), `Last run` (date or `—`), `Action` (one row action).
 - **Pagination states shown:** first page, middle page, last page. `Previous` is disabled on the first page, `Next` on the last.
 
