@@ -230,7 +230,7 @@ Files per component: `Component.tsx`, `Component.module.css`, `Component.stories
 
 ### Page (not a component)
 
-- **File:** `src/pages/OperationsConsole.tsx` · **Status:** planned
+- **File:** `src/pages/OperationsConsole.tsx` · **Status:** built
 - **Stories:** `Pages / Operations console / First page`, `Middle page`, `Last page`, `No results`. Static content only (X2): the same five sample rows on every page, only the pagination label and the disabled Buttons change.
 - **Anatomy, top to bottom:** page heading `Operations console` (`text-heading-*`, `color-text-primary`); Search input; Table, or an Empty state `no-results` in its place when the search has no matches (C4); pagination. Vertical gap between these blocks is `space-inset-lg`; the Search input and the Table both take the full width of the page container, the page itself sets no fixed width on components (C7).
 - **Pagination (C8):** one row, label on the left and the two Buttons on the right. Label `Page 6 of 12` in `text-body-*` and `color-text-secondary`. Buttons are `secondary`, size `sm`, labels `Previous` and `Next`, gap `space-inset-sm`. The label reads `Page 1 of 12` on the first page, `Page 6 of 12` on the middle page, `Page 12 of 12` on the last.

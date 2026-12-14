@@ -1,0 +1,36 @@
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inset-lg);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--text-family-base);
+  font-size: var(--text-heading-size);
+  font-weight: var(--text-heading-weight);
+  line-height: var(--text-heading-line-height);
+  color: var(--color-text-primary);
+}
+
+.pagination {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paginationLabel {
+  margin: 0;
+  font-family: var(--text-family-base);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text-secondary);
+}
+
+.paginationActions {
+  display: flex;
+  gap: var(--space-inset-sm);
+}
